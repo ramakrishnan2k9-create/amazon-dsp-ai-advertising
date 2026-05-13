@@ -1,0 +1,2133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon DSP: The Complete 2025 Intelligence Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --amazon-orange: #FF9900;
+    --amazon-dark: #0F1111;
+    --amazon-navy: #131921;
+    --accent-teal: #00C9A7;
+    --accent-purple: #6C63FF;
+    --accent-red: #FF4757;
+    --accent-gold: #FFD700;
+    --text-primary: #1A1A2E;
+    --text-secondary: #4A4A6A;
+    --bg-light: #F8F9FF;
+    --bg-card: #FFFFFF;
+    --border: #E0E6FF;
+    --gradient-hero: linear-gradient(135deg, #0F1111 0%, #131921 40%, #1a2744 100%);
+    --gradient-accent: linear-gradient(135deg, #FF9900, #FF6B35);
+    --gradient-teal: linear-gradient(135deg, #00C9A7, #0099FF);
+    --gradient-purple: linear-gradient(135deg, #6C63FF, #A855F7);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg-light);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  /* ========== HERO ========== */
+  .hero {
+    background: var(--gradient-hero);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 50%, rgba(255,153,0,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(108,99,255,0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 80%, rgba(0,201,167,0.1) 0%, transparent 50%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(255,153,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,153,0,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,153,0,0.15);
+    border: 1px solid rgba(255,153,0,0.4);
+    color: var(--amazon-orange);
+    padding: 8px 20px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    position: relative;
+    animation: fadeInDown 0.8s ease;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--amazon-orange);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 8vw, 120px);
+    line-height: 0.9;
+    color: #fff;
+    letter-spacing: 2px;
+    position: relative;
+    animation: fadeInUp 0.8s ease 0.2s both;
+  }
+
+  .hero h1 span {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(16px, 2vw, 22px);
+    color: rgba(255,255,255,0.65);
+    max-width: 700px;
+    line-height: 1.6;
+    margin: 24px auto 40px;
+    animation: fadeInUp 0.8s ease 0.4s both;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: relative;
+    animation: fadeInUp 0.8s ease 0.6s both;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--amazon-orange);
+    line-height: 1;
+  }
+
+  .hero-stat .label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.4);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--amazon-orange), transparent);
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ========== NAV BAR ========== */
+  .toc-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(19,25,33,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,153,0,0.2);
+    padding: 0 24px;
+    overflow-x: auto;
+  }
+
+  .toc-inner {
+    display: flex;
+    gap: 0;
+    max-width: 1200px;
+    margin: 0 auto;
+    white-space: nowrap;
+  }
+
+  .toc-inner a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 16px 20px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+
+  .toc-inner a:hover {
+    color: var(--amazon-orange);
+    border-bottom-color: var(--amazon-orange);
+  }
+
+  /* ========== LAYOUT ========== */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .section {
+    padding: 100px 0;
+  }
+
+  .section-alt {
+    background: var(--amazon-navy);
+    color: #fff;
+  }
+
+  /* ========== SECTION HEADERS ========== */
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--amazon-orange);
+    margin-bottom: 16px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 24px;
+    height: 2px;
+    background: var(--amazon-orange);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 5vw, 72px);
+    line-height: 0.95;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+  }
+
+  .section-title.dark { color: var(--text-primary); }
+  .section-title.light { color: #fff; }
+
+  .section-desc {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 640px;
+    margin-bottom: 60px;
+  }
+
+  .section-desc.light { color: rgba(255,255,255,0.65); }
+
+  /* ========== WHAT IS DSP ========== */
+  .what-is-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .what-is-visual {
+    background: var(--amazon-navy);
+    border-radius: 24px;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .what-is-visual::after {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(255,153,0,0.2), transparent 70%);
+  }
+
+  /* ========== CARDS ========== */
+  .card {
+    background: var(--bg-card);
+    border-radius: 20px;
+    padding: 32px;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    border-color: var(--amazon-orange);
+  }
+
+  .card-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  .card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text-primary);
+  }
+
+  .card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+  }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+  /* ========== FLOWCHART / DIAGRAM ========== */
+  .flowchart {
+    background: var(--amazon-navy);
+    border-radius: 24px;
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .flowchart::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 0% 50%, rgba(255,153,0,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 100% 50%, rgba(108,99,255,0.08) 0%, transparent 50%);
+  }
+
+  .flow-title {
+    text-align: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: #fff;
+    letter-spacing: 2px;
+    margin-bottom: 40px;
+    position: relative;
+  }
+
+  .flow-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .flow-node {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 20px 24px;
+    text-align: center;
+    min-width: 140px;
+    position: relative;
+    transition: all 0.3s;
+  }
+
+  .flow-node:hover {
+    background: rgba(255,153,0,0.1);
+    border-color: rgba(255,153,0,0.4);
+    transform: scale(1.05);
+  }
+
+  .flow-node .fn-icon { font-size: 28px; display: block; margin-bottom: 8px; }
+  .flow-node .fn-title { font-size: 13px; font-weight: 700; color: #fff; }
+  .flow-node .fn-sub { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+
+  .flow-node.highlight {
+    background: linear-gradient(135deg, rgba(255,153,0,0.2), rgba(255,107,53,0.15));
+    border-color: var(--amazon-orange);
+  }
+
+  .flow-arrow {
+    color: rgba(255,153,0,0.6);
+    font-size: 24px;
+    padding: 0 12px;
+    flex-shrink: 0;
+  }
+
+  .flow-arrow-down {
+    display: flex;
+    justify-content: center;
+    color: rgba(255,153,0,0.6);
+    font-size: 24px;
+    padding: 12px 0;
+  }
+
+  /* ========== TIMELINE ========== */
+  .timeline {
+    position: relative;
+    padding-left: 60px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--amazon-orange), var(--accent-teal));
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 48px;
+  }
+
+  .tl-dot {
+    position: absolute;
+    left: -48px;
+    top: 4px;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--amazon-orange);
+    border: 3px solid var(--bg-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tl-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--amazon-orange);
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+  }
+
+  .tl-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+  }
+
+  .tl-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+  }
+
+  .tl-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 100px;
+    background: rgba(255,153,0,0.1);
+    color: var(--amazon-orange);
+    border: 1px solid rgba(255,153,0,0.3);
+  }
+
+  .tag.teal { background: rgba(0,201,167,0.1); color: var(--accent-teal); border-color: rgba(0,201,167,0.3); }
+  .tag.purple { background: rgba(108,99,255,0.1); color: var(--accent-purple); border-color: rgba(108,99,255,0.3); }
+  .tag.red { background: rgba(255,71,87,0.1); color: var(--accent-red); border-color: rgba(255,71,87,0.3); }
+
+  /* ========== COMPARISON TABLE ========== */
+  .comp-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+  }
+
+  .comp-table th {
+    padding: 20px 24px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .comp-table th:first-child { background: var(--amazon-navy); color: rgba(255,255,255,0.6); }
+  .comp-table th.amazon { background: var(--amazon-orange); color: #fff; }
+  .comp-table th.ttd { background: #1B6CA8; color: #fff; }
+  .comp-table th.dv360 { background: #4285F4; color: #fff; }
+  .comp-table th.stackadapt { background: #2D9CDB; color: #fff; }
+
+  .comp-table td {
+    padding: 16px 24px;
+    font-size: 14px;
+    border-top: 1px solid var(--border);
+    background: #fff;
+    vertical-align: top;
+  }
+
+  .comp-table td:first-child {
+    font-weight: 600;
+    color: var(--text-primary);
+    background: #f8f9ff;
+  }
+
+  .comp-table tr:hover td { background: #fffdf5; }
+
+  .check { color: #00C9A7; font-weight: 700; }
+  .cross { color: #FF4757; font-weight: 700; }
+  .partial { color: #FF9900; font-weight: 700; }
+
+  .win-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255,153,0,0.1);
+    color: var(--amazon-orange);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: 6px;
+  }
+
+  /* ========== TARGETING WHEEL ========== */
+  .targeting-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+
+  .target-card {
+    background: var(--amazon-navy);
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .target-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .target-card.orange::before { background: var(--amazon-orange); }
+  .target-card.teal::before { background: var(--accent-teal); }
+  .target-card.purple::before { background: var(--accent-purple); }
+  .target-card.red::before { background: var(--accent-red); }
+  .target-card.gold::before { background: var(--accent-gold); }
+  .target-card.blue::before { background: #0099FF; }
+
+  .target-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.15); }
+
+  .target-card .tc-icon { font-size: 32px; margin-bottom: 12px; display: block; }
+  .target-card .tc-title { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+  .target-card .tc-desc { font-size: 13px; line-height: 1.6; color: rgba(255,255,255,0.55); }
+
+  .target-card .tc-examples {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tc-pill {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 100px;
+    background: rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.7);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ========== METRICS BAR CHART ========== */
+  .bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .bar-label {
+    width: 160px;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.8);
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 36px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    padding-left: 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    position: relative;
+    animation: growBar 1.2s ease both;
+  }
+
+  @keyframes growBar {
+    from { width: 0 !important; }
+  }
+
+  .bar-value {
+    width: 60px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--amazon-orange);
+    flex-shrink: 0;
+  }
+
+  /* ========== ECOSYSTEM MAP ========== */
+  .ecosystem {
+    position: relative;
+    padding: 60px 0;
+  }
+
+  .eco-center {
+    width: 140px; height: 140px;
+    background: var(--gradient-accent);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 40px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: #fff;
+    letter-spacing: 2px;
+    position: relative;
+    box-shadow: 0 0 60px rgba(255,153,0,0.4);
+  }
+
+  .eco-center::before {
+    content: '';
+    position: absolute;
+    inset: -12px;
+    border-radius: 50%;
+    border: 2px dashed rgba(255,153,0,0.3);
+    animation: spin 20s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .eco-ring {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .eco-node {
+    background: rgba(255,153,0,0.08);
+    border: 1px solid rgba(255,153,0,0.2);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  .eco-node:hover { background: rgba(255,153,0,0.15); transform: scale(1.03); }
+  .eco-node .en-icon { font-size: 28px; margin-bottom: 8px; display: block; }
+  .eco-node .en-title { font-size: 13px; font-weight: 700; color: #fff; }
+  .eco-node .en-sub { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+
+  /* ========== FUTURE ROADMAP ========== */
+  .roadmap {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .roadmap-card {
+    border-radius: 20px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+  }
+
+  .roadmap-card::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+
+  .roadmap-card.near { background: linear-gradient(135deg, #1a2744, #0d3b7a); border: 1px solid rgba(0,153,255,0.3); }
+  .roadmap-card.mid { background: linear-gradient(135deg, #1a1044, #4a0d7a); border: 1px solid rgba(108,99,255,0.3); }
+  .roadmap-card.far { background: linear-gradient(135deg, #1a2e20, #0d5a2a); border: 1px solid rgba(0,201,167,0.3); }
+
+  .rc-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    opacity: 0.6;
+    margin-bottom: 8px;
+  }
+
+  .rc-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+
+  .rc-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .rc-list li {
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.75);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .rc-list li::before {
+    content: '→';
+    color: var(--amazon-orange);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ========== STAT BLOCKS ========== */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .stat-block {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 32px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-block::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gradient-accent);
+  }
+
+  .stat-block .sb-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: var(--amazon-orange);
+    line-height: 1;
+  }
+
+  .stat-block .sb-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .stat-block .sb-context {
+    font-size: 13px;
+    color: rgba(255,255,255,0.3);
+    margin-top: 6px;
+  }
+
+  /* ========== QUOTE BLOCK ========== */
+  .quote-block {
+    background: var(--gradient-accent);
+    border-radius: 24px;
+    padding: 48px;
+    position: relative;
+    overflow: hidden;
+    margin: 60px 0;
+  }
+
+  .quote-block::before {
+    content: '"';
+    position: absolute;
+    top: -20px; left: 24px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 200px;
+    color: rgba(255,255,255,0.1);
+    line-height: 1;
+  }
+
+  .quote-text {
+    font-size: 24px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.5;
+    position: relative;
+    max-width: 700px;
+  }
+
+  .quote-source {
+    margin-top: 20px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    position: relative;
+  }
+
+  /* ========== USE CASE CARDS ========== */
+  .usecase-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .uc-card {
+    background: var(--bg-card);
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .uc-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+
+  .uc-header {
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .uc-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .uc-title { font-size: 17px; font-weight: 700; color: var(--text-primary); }
+  .uc-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+  .uc-body { padding: 0 28px 24px; }
+
+  .uc-step {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .uc-step:last-child { border-bottom: none; }
+
+  .step-num {
+    width: 22px; height: 22px;
+    background: var(--amazon-orange);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .uc-result {
+    margin-top: 16px;
+    background: rgba(0,201,167,0.06);
+    border: 1px solid rgba(0,201,167,0.2);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--accent-teal);
+    font-weight: 600;
+  }
+
+  /* ========== FOOTER ========== */
+  .footer {
+    background: var(--amazon-dark);
+    padding: 60px 0 40px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--amazon-orange);
+    letter-spacing: 4px;
+    margin-bottom: 16px;
+  }
+
+  .footer-desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.4);
+    max-width: 500px;
+    margin: 0 auto 32px;
+    line-height: 1.6;
+  }
+
+  .footer-line {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 24px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+  }
+
+  /* ========== PROCESS FLOW ========== */
+  .process-flow {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    overflow-x: auto;
+    padding: 20px 0;
+  }
+
+  .pf-step {
+    flex: 1;
+    min-width: 160px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 0;
+    padding: 28px 20px;
+    text-align: center;
+    position: relative;
+    transition: all 0.3s;
+  }
+
+  .pf-step:first-child { border-radius: 16px 0 0 16px; }
+  .pf-step:last-child { border-radius: 0 16px 16px 0; }
+
+  .pf-step:hover { background: rgba(255,153,0,0.08); }
+
+  .pf-step::after {
+    content: '›';
+    position: absolute;
+    right: -14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 24px;
+    color: var(--amazon-orange);
+    z-index: 2;
+  }
+
+  .pf-step:last-child::after { display: none; }
+
+  .pf-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--amazon-orange);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  .pf-icon { font-size: 32px; margin-bottom: 10px; display: block; }
+  .pf-title { font-size: 13px; font-weight: 700; color: #fff; }
+  .pf-sub { font-size: 11px; color: rgba(255,255,255,0.45); margin-top: 6px; line-height: 1.5; }
+
+  /* ========== DATA VISUAL ========== */
+  .market-share-viz {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 20px;
+    height: 280px;
+    padding: 0 20px 40px;
+    position: relative;
+  }
+
+  .market-share-viz::after {
+    content: '';
+    position: absolute;
+    bottom: 40px;
+    left: 0; right: 0;
+    height: 1px;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .ms-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .ms-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: #fff;
+  }
+
+  .ms-fill {
+    width: 100%;
+    max-width: 80px;
+    border-radius: 8px 8px 0 0;
+    position: relative;
+    overflow: hidden;
+    min-height: 20px;
+  }
+
+  .ms-fill::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 40%;
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px 8px 0 0;
+  }
+
+  .ms-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    margin-top: 4px;
+  }
+
+  .ms-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    text-align: center;
+  }
+
+  /* ========== CALLOUT ========== */
+  .callout {
+    display: flex;
+    gap: 20px;
+    background: rgba(255,153,0,0.05);
+    border: 1px solid rgba(255,153,0,0.2);
+    border-left: 4px solid var(--amazon-orange);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 32px 0;
+    align-items: flex-start;
+  }
+
+  .callout-icon { font-size: 24px; flex-shrink: 0; }
+  .callout-text { font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
+  .callout-text strong { color: var(--text-primary); }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 900px) {
+    .grid-3, .grid-4, .targeting-grid, .roadmap, .stat-grid { grid-template-columns: 1fr 1fr; }
+    .grid-2, .usecase-grid, .what-is-grid { grid-template-columns: 1fr; }
+    .eco-ring { grid-template-columns: repeat(2, 1fr); }
+    .what-is-visual { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .grid-3, .grid-4, .targeting-grid, .roadmap, .stat-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; }
+    .process-flow { flex-direction: column; }
+    .pf-step { border-radius: 12px !important; }
+    .pf-step::after { content: '↓'; right: 50%; top: auto; bottom: -14px; transform: translateX(50%); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-badge">Intelligence Report · 2025 Edition</div>
+  <h1>AMAZON<br><span>DSP</span><br>DECODED</h1>
+  <p class="hero-subtitle">
+    The definitive deep-dive into Amazon's Demand-Side Platform — its evolution, capabilities, real-world applications, competitive landscape, and where the future of programmatic advertising is headed.
+  </p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="num">$13.9B</div>
+      <div class="label">Amazon Ad Revenue Q1 2025</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">275M</div>
+      <div class="label">Monthly US Ad Audience</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">32%</div>
+      <div class="label">Of Amazon Ad Spend via DSP</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">30+</div>
+      <div class="label">Global Markets</div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- STICKY NAV -->
+<nav class="toc-nav">
+  <div class="toc-inner">
+    <a href="#what-is">What Is DSP</a>
+    <a href="#how-works">How It Works</a>
+    <a href="#evolution">Evolution</a>
+    <a href="#targeting">Targeting</a>
+    <a href="#use-cases">Use Cases</a>
+    <a href="#ecosystem">Ecosystem</a>
+    <a href="#comparison">vs. Competitors</a>
+    <a href="#trends">Trends 2025</a>
+    <a href="#future">Future</a>
+  </div>
+</nav>
+
+<!-- WHAT IS DSP -->
+<section class="section" id="what-is">
+  <div class="container">
+    <div class="what-is-grid">
+      <div>
+        <div class="section-label">Chapter 01</div>
+        <h2 class="section-title dark">What Is<br>Amazon DSP?</h2>
+        <p class="section-desc">Amazon's Demand-Side Platform is an algorithmic programmatic advertising engine that lets brands automatically purchase display, video, audio, and CTV ad inventory — both inside Amazon's ecosystem and across the broader open web.</p>
+
+        <div class="callout">
+          <span class="callout-icon">💡</span>
+          <div class="callout-text">
+            <strong>The core difference:</strong> Unlike traditional ad buying that requires direct negotiation, Amazon DSP uses real-time bidding (RTB) and first-party shopping data from 300M+ Amazon accounts to serve hyper-targeted ads at scale — automatically.
+          </div>
+        </div>
+
+        <div class="grid-2" style="gap:16px; margin-top: 24px;">
+          <div class="card" style="padding:20px;">
+            <div class="card-icon" style="background:rgba(255,153,0,0.1);">🛒</div>
+            <h3 style="font-size:15px;">Amazon Sellers</h3>
+            <p style="font-size:13px;">Retarget shoppers who viewed but didn't buy. Drive consideration across Amazon & offsite.</p>
+          </div>
+          <div class="card" style="padding:20px;">
+            <div class="card-icon" style="background:rgba(0,201,167,0.1);">🏢</div>
+            <h3 style="font-size:15px;">Non-Amazon Brands</h3>
+            <p style="font-size:13px;">Leverage Amazon's rich first-party data even without selling on Amazon.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="what-is-visual">
+        <div style="color:rgba(255,153,0,0.7); font-family:'Bebas Neue',sans-serif; font-size:18px; letter-spacing:2px; margin-bottom:24px;">DSP vs. Sponsored Ads</div>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div style="background:rgba(255,153,0,0.08); border:1px solid rgba(255,153,0,0.2); border-radius:12px; padding:16px;">
+            <div style="color:var(--amazon-orange); font-size:13px; font-weight:700; margin-bottom:6px;">Amazon DSP</div>
+            <div style="color:rgba(255,255,255,0.55); font-size:12px; line-height:1.6;">✦ Programmatic, automated buying<br>✦ Full-funnel: awareness → conversion<br>✦ Display, video, audio, CTV<br>✦ On & OFF Amazon placement<br>✦ First-party audience targeting<br>✦ Min spend: $50K managed / self-serve flexible</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:16px;">
+            <div style="color:rgba(255,255,255,0.7); font-size:13px; font-weight:700; margin-bottom:6px;">Sponsored Ads (PPC)</div>
+            <div style="color:rgba(255,255,255,0.4); font-size:12px; line-height:1.6;">✦ Keyword-driven, manual bids<br>✦ Bottom-funnel, intent capture<br>✦ Search & product pages only<br>✦ Amazon-only placement<br>✦ Keyword/ASIN targeting<br>✦ No minimum spend</div>
+          </div>
+        </div>
+
+        <div style="margin-top:24px; background:rgba(0,201,167,0.08); border:1px solid rgba(0,201,167,0.2); border-radius:12px; padding:16px;">
+          <div style="color:var(--accent-teal); font-size:13px; font-weight:700; margin-bottom:6px;">💎 Unique DSP Advantage</div>
+          <div style="color:rgba(255,255,255,0.55); font-size:12px; line-height:1.6;">Amazon DSP is the <em>only</em> programmatic platform that reports directly on Amazon conversions, letting you know exactly how your offsite impressions drive on-Amazon sales.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section section-alt" id="how-works">
+  <div class="container">
+    <div class="section-label" style="color:var(--amazon-orange);">Chapter 02</div>
+    <h2 class="section-title light">How Amazon<br>DSP Works</h2>
+    <p class="section-desc light">In the milliseconds it takes a page to load, a complex real-time auction runs behind the scenes. Here's the full programmatic flow.</p>
+
+    <!-- MAIN FLOW -->
+    <div class="flowchart">
+      <div class="flow-title">⚡ REAL-TIME BIDDING FLOW (< 100ms)</div>
+      <div class="flow-row" style="margin-bottom:20px;">
+        <div class="flow-node">
+          <span class="fn-icon">👤</span>
+          <div class="fn-title">User Visits Page</div>
+          <div class="fn-sub">Any publisher site or Amazon property</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node">
+          <span class="fn-icon">📡</span>
+          <div class="fn-title">Bid Request Sent</div>
+          <div class="fn-sub">SSP sends signal to exchanges</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node highlight">
+          <span class="fn-icon">🧠</span>
+          <div class="fn-title">Amazon DSP</div>
+          <div class="fn-sub">Matches user to audience data</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node">
+          <span class="fn-icon">⚖️</span>
+          <div class="fn-title">Auction Runs</div>
+          <div class="fn-sub">RTB in milliseconds</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node">
+          <span class="fn-icon">🏆</span>
+          <div class="fn-title">Ad Served</div>
+          <div class="fn-sub">Winning bid delivers creative</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node">
+          <span class="fn-icon">📊</span>
+          <div class="fn-title">Attribution</div>
+          <div class="fn-sub">AMC tracks full journey</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROCESS STEPS -->
+    <div style="margin-top:40px;">
+      <div class="process-flow">
+        <div class="pf-step">
+          <div class="pf-num">STEP 01</div>
+          <span class="pf-icon">🎯</span>
+          <div class="pf-title">Campaign Setup</div>
+          <div class="pf-sub">Define goals, audiences, budget, creative assets, bidding strategy</div>
+        </div>
+        <div class="pf-step">
+          <div class="pf-num">STEP 02</div>
+          <span class="pf-icon">👥</span>
+          <div class="pf-title">Audience Build</div>
+          <div class="pf-sub">Lifestyle, in-market, retargeting, lookalike segments from 300M+ shoppers</div>
+        </div>
+        <div class="pf-step">
+          <div class="pf-num">STEP 03</div>
+          <span class="pf-icon">🔍</span>
+          <div class="pf-title">Inventory Match</div>
+          <div class="pf-sub">Amazon SSP + third-party exchanges + private marketplaces</div>
+        </div>
+        <div class="pf-step">
+          <div class="pf-num">STEP 04</div>
+          <span class="pf-icon">⚡</span>
+          <div class="pf-title">Real-Time Bid</div>
+          <div class="pf-sub">ML model calculates optimal bid based on predicted conversion value</div>
+        </div>
+        <div class="pf-step">
+          <div class="pf-num">STEP 05</div>
+          <span class="pf-icon">📺</span>
+          <div class="pf-title">Ad Delivery</div>
+          <div class="pf-sub">Display, video, audio, CTV served across channels simultaneously</div>
+        </div>
+        <div class="pf-step">
+          <div class="pf-num">STEP 06</div>
+          <span class="pf-icon">📈</span>
+          <div class="pf-title">Optimize & Report</div>
+          <div class="pf-sub">Performance+ AI auto-optimizes; AMC provides cross-channel insights</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVOLUTION TIMELINE -->
+<section class="section" id="evolution">
+  <div class="container">
+    <div class="section-label">Chapter 03</div>
+    <h2 class="section-title dark">The Evolution<br>of Amazon DSP</h2>
+    <p class="section-desc">From a rudimentary display network to a full-scale programmatic powerhouse — five years of explosive transformation.</p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2012 — 2019 · THE ORIGIN YEARS</div>
+        <div class="tl-title">Amazon Advertising Platform (AAP) Goes Public</div>
+        <div class="tl-desc">Amazon quietly launches its demand-side platform as the "Amazon Advertising Platform," primarily serving as a way to buy display ads on Amazon.com. The platform is mostly managed-service only, with limited targeting options and no transparency. By 2017, it surpasses Google's DV360 as the most-used DSP by digital ad buyers — a remarkable, largely unnoticed milestone.</div>
+        <div class="tl-tags">
+          <span class="tag">Display Only</span>
+          <span class="tag">Managed Service</span>
+          <span class="tag">Amazon.com Inventory</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--accent-teal);"></div>
+        <div class="tl-year">2020 — 2021 · SELF-SERVICE EXPANSION</div>
+        <div class="tl-title">Self-Service Launch + Audio & OTT Integration</div>
+        <div class="tl-desc">Amazon launches self-service DSP access via certified agencies — democratizing access without requiring $50K+ managed minimums. Audio ads and OTT (Over-the-Top) video inventory are added. Amazon Marketing Cloud (AMC) enters beta, enabling SQL-based data clean room analysis. The platform begins ingesting Twitch audience data for gaming and Gen-Z targeting.</div>
+        <div class="tl-tags">
+          <span class="tag teal">Self-Service</span>
+          <span class="tag teal">Audio Ads</span>
+          <span class="tag teal">OTT Video</span>
+          <span class="tag teal">AMC Beta</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--accent-purple);"></div>
+        <div class="tl-year">2022 — 2023 · THE AI & PRIVACY PIVOT</div>
+        <div class="tl-title">Performance+, CTV Boom & First-Party Data Moat</div>
+        <div class="tl-desc">As third-party cookies face deprecation, Amazon's first-party data advantage becomes a massive differentiator. Performance+ launches — an AI-powered campaign optimizer that automates bidding, creative selection, and audience targeting. Connected TV inventory explodes as Prime Video ads launch. DoubleVerify becomes the first third-party provider to measure Amazon Custom Audiences.</div>
+        <div class="tl-tags">
+          <span class="tag purple">Performance+ AI</span>
+          <span class="tag purple">Prime Video Ads</span>
+          <span class="tag purple">Privacy-First</span>
+          <span class="tag purple">Third-Party Measurement</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--accent-red);"></div>
+        <div class="tl-year">2024 · THE FULL-FUNNEL YEAR</div>
+        <div class="tl-title">Supply Desk, Goal-Based Bidding & Publisher Cloud</div>
+        <div class="tl-desc">Amazon launches Supply Desk (June 2024) for streamlined deal activation. Goal-based bidding for brand awareness campaigns launches in September 2024. Q4 sees Prime Video ad spending through DSP surge 8x vs Q1. By Q4 2024, DSP accounts for 32% of all Amazon ad spend. Scope3 integrates in March 2025, enabling AI-powered brand safety. The DSP reaches 275M monthly US ad-supported audiences.</div>
+        <div class="tl-tags">
+          <span class="tag red">Supply Desk</span>
+          <span class="tag red">Goal-Based Bidding</span>
+          <span class="tag red">275M Reach</span>
+          <span class="tag red">8x Prime Video Growth</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--accent-gold);"></div>
+        <div class="tl-year">2025 · UNIFIED INTELLIGENCE ERA</div>
+        <div class="tl-title">Campaign Manager Unification + Netflix + SiriusXM</div>
+        <div class="tl-desc">November 10, 2025: Amazon consolidates Sponsored Ads and Amazon DSP into a single unified Campaign Manager with AI-powered optimization across the full funnel. Netflix integration launches in Q4 2025 across 11 international markets. SiriusXM audio integration unlocks 160M digital listeners. Commitments Hub launches for centralized publisher spend management. IAS secures MRC accreditation for DSP measurement.</div>
+        <div class="tl-tags">
+          <span class="tag" style="background:rgba(255,215,0,0.1); color:var(--accent-gold); border-color:rgba(255,215,0,0.3);">Campaign Manager</span>
+          <span class="tag" style="background:rgba(255,215,0,0.1); color:var(--accent-gold); border-color:rgba(255,215,0,0.3);">Netflix Integration</span>
+          <span class="tag" style="background:rgba(255,215,0,0.1); color:var(--accent-gold); border-color:rgba(255,215,0,0.3);">SiriusXM 160M</span>
+          <span class="tag" style="background:rgba(255,215,0,0.1); color:var(--accent-gold); border-color:rgba(255,215,0,0.3);">Full AI Unification</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TARGETING CAPABILITIES -->
+<section class="section section-alt" id="targeting">
+  <div class="container">
+    <div class="section-label" style="color:var(--amazon-orange);">Chapter 04</div>
+    <h2 class="section-title light">Targeting<br>Superpowers</h2>
+    <p class="section-desc light">Amazon DSP's targeting is powered by 300M+ shopper profiles spanning purchase history, browsing behavior, streaming preferences, and lifestyle signals — unavailable anywhere else in programmatic.</p>
+
+    <div class="targeting-grid">
+      <div class="target-card orange">
+        <span class="tc-icon">🛒</span>
+        <div class="tc-title">In-Market Audiences</div>
+        <div class="tc-desc">Target consumers actively researching or about to purchase in specific categories, based on search queries and product page visits on Amazon.</div>
+        <div class="tc-examples">
+          <span class="tc-pill">In-market: Sneakers</span>
+          <span class="tc-pill">In-market: TVs</span>
+          <span class="tc-pill">In-market: Baby</span>
+        </div>
+      </div>
+
+      <div class="target-card teal">
+        <span class="tc-icon">♻️</span>
+        <div class="tc-title">Retargeting</div>
+        <div class="tc-desc">Re-engage users who viewed your product detail page, added to cart, or purchased in the past. Configurable lookback windows (7/14/30/90 days).</div>
+        <div class="tc-examples">
+          <span class="tc-pill">Product viewers</span>
+          <span class="tc-pill">Cart abandoners</span>
+          <span class="tc-pill">Past purchasers</span>
+        </div>
+      </div>
+
+      <div class="target-card purple">
+        <span class="tc-icon">🌀</span>
+        <div class="tc-title">Lifestyle Segments</div>
+        <div class="tc-desc">Amazon-curated audience clusters based on long-term behavioral patterns, interests, and life events inferred from purchase history.</div>
+        <div class="tc-examples">
+          <span class="tc-pill">Foodies</span>
+          <span class="tc-pill">Pet owners</span>
+          <span class="tc-pill">Fitness enthusiasts</span>
+        </div>
+      </div>
+
+      <div class="target-card red">
+        <span class="tc-icon">🔍</span>
+        <div class="tc-title">Contextual Targeting</div>
+        <div class="tc-desc">Place ads alongside relevant content on publisher sites — by keyword, product category, or ASIN — without relying on cookies.</div>
+        <div class="tc-examples">
+          <span class="tc-pill">Category pages</span>
+          <span class="tc-pill">ASIN-level</span>
+          <span class="tc-pill">Keyword context</span>
+        </div>
+      </div>
+
+      <div class="target-card gold">
+        <span class="tc-icon">👥</span>
+        <div class="tc-title">Lookalike Audiences</div>
+        <div class="tc-desc">Upload your customer list or seed audience; Amazon's ML identifies millions of users with similar purchase patterns and demographics.</div>
+        <div class="tc-examples">
+          <span class="tc-pill">First-party seed</span>
+          <span class="tc-pill">Purchaser lookalike</span>
+          <span class="tc-pill">High-LTV match</span>
+        </div>
+      </div>
+
+      <div class="target-card blue">
+        <span class="tc-icon">📺</span>
+        <div class="tc-title">Prime Video & Streaming</div>
+        <div class="tc-desc">Target audiences based on streaming behavior on Prime Video, Twitch, IMDb TV — matched with shopping intent data for unparalleled precision.</div>
+        <div class="tc-examples">
+          <span class="tc-pill">Genre watchers</span>
+          <span class="tc-pill">Binge patterns</span>
+          <span class="tc-pill">Live sports fans</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote-block" style="margin-top: 60px;">
+      <div class="quote-text">"Amazon DSP is the only programmatic platform to report on Amazon conversions. Know — don't guess — on your metrics."</div>
+      <div class="quote-source">— Core Amazon DSP Value Proposition | The first-party data advantage no other DSP can replicate</div>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section class="section" id="use-cases">
+  <div class="container">
+    <div class="section-label">Chapter 05</div>
+    <h2 class="section-title dark">What You Can<br>Do With Amazon DSP</h2>
+    <p class="section-desc">Real-world campaign architectures that brands use today — mapped to business objectives with concrete implementation paths.</p>
+
+    <div class="usecase-grid">
+      <div class="uc-card">
+        <div class="uc-header">
+          <div class="uc-icon" style="background:rgba(255,153,0,0.1);">🚀</div>
+          <div>
+            <div class="uc-title">New Product Launch</div>
+            <div class="uc-sub">Awareness → Trial → Repeat</div>
+          </div>
+        </div>
+        <div class="uc-body">
+          <div class="uc-step">
+            <div class="step-num">1</div>
+            <div>Build <strong>In-Market Awareness</strong> audience targeting lifestyle segments + competitor category shoppers. Run video ads on Prime Video & Twitch at high frequency (3–5x/week).</div>
+          </div>
+          <div class="uc-step">
+            <div class="step-num">2</div>
+            <div>Shift visitors to <strong>Consideration</strong> retargeting pool — display ads follow them across Amazon and 3rd-party sites. Serve feature-forward creatives.</div>
+          </div>
+          <div class="uc-step">
+            <div class="step-num">3</div>
+            <div>Activate <strong>Conversion</strong> ASIN retargeting to recapture cart abandoners with discount creative or bundle offer within 7-day window.</div>
+          </div>
+          <div class="uc-step">
+            <div class="step-num">4</div>
+            <div>Post-purchase <strong>Loyalty</strong> sequence — suppress recent buyers from acquisition ads; serve Subscribe & Save creative to past purchasers.</div>
+          </div>
+          <div class="uc-result">📈 Typical Result: 40–60% lower ACOS vs. Sponsored Ads alone when DSP is added to the mix</div>
+        </div>
+      </div>
+
+      <div class="uc-card">
+        <div class="uc-header">
+          <div class="uc-icon" style="background:rgba(0,201,167,0.1);">🏪</div>
+          <div>
+            <div class="uc-title">Non-Endemic Brand Awareness</div>
+            <div class="uc-sub">CPG, Finance, Auto — Don't Sell on Amazon</div>
+          </div>
+        </div>
+        <div class="uc-body">
+          <div class="uc-step">
+            <div class="step-num">1</div>
+            <div>A bank leverages Amazon's <strong>financial product in-market</strong> data — targeting users browsing credit cards, investment products, or mortgages on Amazon to serve pre-roll video ads on IMDb.</div>
+          </div>
+          <div class="uc-step">
+            <div class="step-num">2</div>
+            <div>An automaker targets <strong>lifestyle: car enthusiasts + high-income households</strong> identified via Amazon purchase patterns. Serve display ads across premium publisher network.</div>
+          </div>
+          <div class="uc-step">
+            <div class="step-num">3</div>
+            <div>Use AMC <strong>path-to-purchase analysis</strong> to understand touchpoints driving dealership form completions and offline sales attribution.</div>
+          </div>
+          <div class="uc-result">🎯 Access Amazon's 300M+ shopper profiles even without a single Amazon product listing</div>
+        </div>
+      </div>
+
+      <div class="uc-card">
+        <div class="uc-header">
+          <div class="uc-icon" style="background:rgba(108,99,255,0.1);">🎯</div>
+          <div>
+            <div class="uc-title">Competitor Conquest Strategy</div>
+            <div class="uc-sub">Steal Market Share Programmatically</div>
+          </div>
+        </div>
+        <div class="uc-body">
+          <div class="uc-step">
+            <div class="step-num">1</div>
+            <div>Build <strong>ASIN-level targeting</strong> audience of users who viewed competitor products in the last 30 days but have NOT purchased your brand.</div>
+          </div>
+          <div class="uc-step">
+            <div class="step-num">2</div>
+            <div>Layer <strong>contextual keyword targeting</strong> — serve display ads on pages where competitor brand names appear across the publisher network.</div>
+          </div>
+          <div class="uc-step">
+            <div class="step-num">3</div>
+            <div>Deploy <strong>comparative creative</strong> highlighting your USP. Suppress existing customers to avoid wasted spend. A/B test discount vs. feature messaging.</div>
+          </div>
+          <div class="uc-result">⚔️ Brands report 15–25% category share lift within 90 days of conquest campaigns</div>
+        </div>
+      </div>
+
+      <div class="uc-card">
+        <div class="uc-header">
+          <div class="uc-icon" style="background:rgba(255,71,87,0.1);">🎬</div>
+          <div>
+            <div class="uc-title">Prime Video CTV Campaign</div>
+            <div class="uc-sub">Premium Streaming at Scale</div>
+          </div>
+        </div>
+        <div class="uc-body">
+          <div class="uc-step">
+            <div class="step-num">1</div>
+            <div>Select <strong>Prime Video inventory</strong> via Campaign Manager. Choose between pre-roll, mid-roll, or pause ads. Set brand safety tiers (Restrictive/Moderate/Expanded) via GARM framework.</div>
+          </div>
+          <div class="uc-step">
+            <div class="step-num">2</div>
+            <div>Target <strong>genre-level audiences</strong> (sports fans, drama viewers, documentary enthusiasts) cross-referenced with in-market shopping signals for precision contextual relevance.</div>
+          </div>
+          <div class="uc-step">
+            <div class="step-num">3</div>
+            <div>Measure with <strong>IAS-certified viewability + brand lift studies</strong>. Track same-day search lifts and DPVR (Detail Page View Rate) from streaming exposures.</div>
+          </div>
+          <div class="uc-result">📺 Prime Video DSP share jumped from 26% to 36% in Q4 2024 — the fastest-growing format in the platform</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ECOSYSTEM MAP -->
+<section class="section section-alt" id="ecosystem">
+  <div class="container">
+    <div class="section-label" style="color:var(--amazon-orange);">Chapter 06</div>
+    <h2 class="section-title light">The Amazon<br>Ads Ecosystem</h2>
+    <p class="section-desc light">Amazon DSP is the connective tissue linking a vast ecosystem of inventory, data, measurement, and technology partners into one unified programmatic powerhouse.</p>
+
+    <div class="eco-center">
+      <span style="font-size:32px;">🔥</span>
+      AMAZON<br>DSP
+    </div>
+
+    <div style="text-align:center; margin-bottom:24px; color:rgba(255,255,255,0.4); font-size:12px; letter-spacing:2px; text-transform:uppercase;">Owned Inventory</div>
+    <div class="eco-ring" style="margin-bottom:32px;">
+      <div class="eco-node">
+        <span class="en-icon">📦</span>
+        <div class="en-title">Amazon.com</div>
+        <div class="en-sub">300M+ shoppers, product detail pages, search results</div>
+      </div>
+      <div class="eco-node">
+        <span class="en-icon">🎬</span>
+        <div class="en-title">Prime Video</div>
+        <div class="en-sub">Premium streaming, live sports, originals — CTV inventory</div>
+      </div>
+      <div class="eco-node">
+        <span class="en-icon">🎮</span>
+        <div class="en-title">Twitch</div>
+        <div class="en-sub">Gen-Z, gaming, live entertainment — 31M daily actives</div>
+      </div>
+      <div class="eco-node">
+        <span class="en-icon">🎬</span>
+        <div class="en-title">IMDb & Freevee</div>
+        <div class="en-sub">Free ad-supported TV, movie data, entertainment signals</div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-bottom:24px; color:rgba(255,255,255,0.4); font-size:12px; letter-spacing:2px; text-transform:uppercase;">Third-Party & Partner Inventory</div>
+    <div class="eco-ring" style="margin-bottom:32px;">
+      <div class="eco-node" style="border-color:rgba(0,201,167,0.2); background:rgba(0,201,167,0.05);">
+        <span class="en-icon">📺</span>
+        <div class="en-title">Netflix</div>
+        <div class="en-sub">Q4 2025 integration — 11 international markets</div>
+      </div>
+      <div class="eco-node" style="border-color:rgba(0,201,167,0.2); background:rgba(0,201,167,0.05);">
+        <span class="en-icon">🎵</span>
+        <div class="en-title">SiriusXM</div>
+        <div class="en-sub">Audio: 160M digital listeners across audio channels</div>
+      </div>
+      <div class="eco-node" style="border-color:rgba(0,201,167,0.2); background:rgba(0,201,167,0.05);">
+        <span class="en-icon">🌐</span>
+        <div class="en-title">Open Web</div>
+        <div class="en-sub">20,000+ premium publisher sites via Amazon's SSP + PMP</div>
+      </div>
+      <div class="eco-node" style="border-color:rgba(0,201,167,0.2); background:rgba(0,201,167,0.05);">
+        <span class="en-icon">📱</span>
+        <div class="en-title">Mobile Apps</div>
+        <div class="en-sub">In-app inventory, Amazon Appstore, Fire device ecosystem</div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-bottom:24px; color:rgba(255,255,255,0.4); font-size:12px; letter-spacing:2px; text-transform:uppercase;">Data & Measurement Layer</div>
+    <div class="eco-ring">
+      <div class="eco-node" style="border-color:rgba(108,99,255,0.2); background:rgba(108,99,255,0.05);">
+        <span class="en-icon">🧪</span>
+        <div class="en-title">Amazon Marketing Cloud</div>
+        <div class="en-sub">Clean room SQL analysis, cross-channel attribution</div>
+      </div>
+      <div class="eco-node" style="border-color:rgba(108,99,255,0.2); background:rgba(108,99,255,0.05);">
+        <span class="en-icon">🔒</span>
+        <div class="en-title">Publisher Cloud</div>
+        <div class="en-sub">First-party data partnerships, clean room collaborations</div>
+      </div>
+      <div class="eco-node" style="border-color:rgba(108,99,255,0.2); background:rgba(108,99,255,0.05);">
+        <span class="en-icon">✅</span>
+        <div class="en-title">IAS + DoubleVerify</div>
+        <div class="en-sub">MRC-certified viewability, brand safety, invalid traffic</div>
+      </div>
+      <div class="eco-node" style="border-color:rgba(108,99,255,0.2); background:rgba(108,99,255,0.05);">
+        <span class="en-icon">🛡️</span>
+        <div class="en-title">Scope3 + GARM</div>
+        <div class="en-sub">AI brand safety, content exclusions, sustainability scoring</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="section" id="comparison">
+  <div class="container">
+    <div class="section-label">Chapter 07</div>
+    <h2 class="section-title dark">Amazon DSP vs.<br>The Competition</h2>
+    <p class="section-desc">How Amazon stacks up against The Trade Desk, Google DV360, and StackAdapt across the metrics that matter most to performance marketers.</p>
+
+    <!-- MARKET SHARE VIZ -->
+    <div style="background:var(--amazon-navy); border-radius:24px; padding:48px 40px; margin-bottom:40px;">
+      <div style="text-align:center; font-family:'Bebas Neue',sans-serif; font-size:24px; color:#fff; letter-spacing:2px; margin-bottom:12px;">📊 DSP MARKET SHARE (2025)</div>
+      <div style="text-align:center; font-size:13px; color:rgba(255,255,255,0.45); margin-bottom:40px;">By advertiser usage share · Source: DataBeat Programmatic Trends 2025</div>
+
+      <div class="market-share-viz">
+        <div class="ms-bar">
+          <div class="ms-value">47%</div>
+          <div class="ms-fill" style="background: linear-gradient(to top, #4285F4, #34A853); height: 220px;"></div>
+          <div class="ms-label">DV360</div>
+          <div class="ms-sub">Google</div>
+        </div>
+        <div class="ms-bar">
+          <div class="ms-value">20%</div>
+          <div class="ms-fill" style="background: linear-gradient(to top, #FF9900, #FF6B35); height: 94px;"></div>
+          <div class="ms-label">Amazon DSP</div>
+          <div class="ms-sub">Amazon</div>
+        </div>
+        <div class="ms-bar">
+          <div class="ms-value">19%</div>
+          <div class="ms-fill" style="background: linear-gradient(to top, #1B6CA8, #00B4D8); height: 89px;"></div>
+          <div class="ms-label">The Trade Desk</div>
+          <div class="ms-sub">TTD</div>
+        </div>
+        <div class="ms-bar">
+          <div class="ms-value">4%</div>
+          <div class="ms-fill" style="background: linear-gradient(to top, #2D9CDB, #56CFE1); height: 19px;"></div>
+          <div class="ms-label">StackAdapt</div>
+          <div class="ms-sub">Mid-market</div>
+        </div>
+        <div class="ms-bar">
+          <div class="ms-value">10%</div>
+          <div class="ms-fill" style="background: linear-gradient(to top, #6C63FF, #A855F7); height: 47px;"></div>
+          <div class="ms-label">Others</div>
+          <div class="ms-sub">Xandr, Yahoo, etc.</div>
+        </div>
+      </div>
+
+      <!-- CPM COMPARISON -->
+      <div style="margin-top:48px;">
+        <div style="color:rgba(255,255,255,0.5); font-size:12px; letter-spacing:2px; text-transform:uppercase; margin-bottom:24px; text-align:center;">Average CPM Comparison (US Market)</div>
+        <div class="bar-chart">
+          <div class="bar-row">
+            <div class="bar-label">StackAdapt</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:45%; background: linear-gradient(to right, #2D9CDB, #56CFE1);">$0.80</div>
+            </div>
+            <div class="bar-value">$0.80</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">DV360 (Google)</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:50%; background: linear-gradient(to right, #4285F4, #34A853);">$0.89</div>
+            </div>
+            <div class="bar-value">$0.89</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">The Trade Desk</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:60%; background: linear-gradient(to right, #1B6CA8, #00B4D8);">$1.07</div>
+            </div>
+            <div class="bar-value">$1.07</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Amazon DSP</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:66%; background: linear-gradient(to right, #FF9900, #FF6B35);">$1.17 ★</div>
+            </div>
+            <div class="bar-value">$1.17</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Yahoo DSP</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:100%; background: linear-gradient(to right, #6001D2, #9D38CF);">$1.78</div>
+            </div>
+            <div class="bar-value">$1.78</div>
+          </div>
+        </div>
+        <div style="text-align:center; color:rgba(255,255,255,0.35); font-size:11px; margin-top:16px;">★ Amazon DSP higher CPM reflects premium first-party data quality and purchase-intent targeting precision</div>
+      </div>
+    </div>
+
+    <!-- FEATURE COMPARISON TABLE -->
+    <div style="overflow-x:auto;">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th class="amazon">Amazon DSP 🛒</th>
+            <th class="ttd">The Trade Desk</th>
+            <th class="dv360">Google DV360</th>
+            <th class="stackadapt">StackAdapt</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>First-Party Shopping Data</td>
+            <td><span class="check">✦ Unmatched</span><span class="win-badge">🏆 WINNER</span></td>
+            <td><span class="cross">✗ Limited</span></td>
+            <td><span class="partial">◎ Google signals</span></td>
+            <td><span class="cross">✗ Third-party only</span></td>
+          </tr>
+          <tr>
+            <td>Retail Media Attribution</td>
+            <td><span class="check">✦ Native, full-funnel</span><span class="win-badge">🏆 WINNER</span></td>
+            <td><span class="partial">◎ Via partners</span></td>
+            <td><span class="partial">◎ Google Analytics</span></td>
+            <td><span class="cross">✗ Minimal</span></td>
+          </tr>
+          <tr>
+            <td>CTV / Streaming Inventory</td>
+            <td><span class="check">✦ Prime Video, Netflix, Twitch</span></td>
+            <td><span class="check">✦ Excellent, open web</span><span class="win-badge">🏆 WINNER</span></td>
+            <td><span class="check">✦ YouTube dominant</span></td>
+            <td><span class="partial">◎ Growing</span></td>
+          </tr>
+          <tr>
+            <td>Independence / Walled Garden</td>
+            <td><span class="cross">✗ Amazon ecosystem</span></td>
+            <td><span class="check">✦ Fully independent</span><span class="win-badge">🏆 WINNER</span></td>
+            <td><span class="cross">✗ Google ecosystem</span></td>
+            <td><span class="check">✦ Independent</span></td>
+          </tr>
+          <tr>
+            <td>Minimum Spend</td>
+            <td><span class="partial">◎ $50K managed / flexible self-serve</span></td>
+            <td><span class="cross">✗ High ($100K+)</span></td>
+            <td><span class="cross">✗ High ($50K+)</span></td>
+            <td><span class="check">✦ $5K/month</span><span class="win-badge">🏆 WINNER</span></td>
+          </tr>
+          <tr>
+            <td>Tech Fee Structure</td>
+            <td><span class="check">✦ 1% prog. guaranteed</span><span class="win-badge">🏆 WINNER</span></td>
+            <td><span class="cross">✗ 7–15% typical</span></td>
+            <td><span class="partial">◎ Varies (GMP)</span></td>
+            <td><span class="check">✦ Competitive</span></td>
+          </tr>
+          <tr>
+            <td>Audio Advertising</td>
+            <td><span class="check">✦ Amazon Music + SiriusXM 160M</span></td>
+            <td><span class="check">✦ Spotify + podcasts</span></td>
+            <td><span class="partial">◎ YouTube audio</span></td>
+            <td><span class="partial">◎ Limited</span></td>
+          </tr>
+          <tr>
+            <td>Clean Room / AMC</td>
+            <td><span class="check">✦ AMC (SQL-based data clean room)</span><span class="win-badge">🏆 WINNER</span></td>
+            <td><span class="check">✦ Snowflake partnership</span></td>
+            <td><span class="partial">◎ GA4 integration</span></td>
+            <td><span class="cross">✗ Minimal</span></td>
+          </tr>
+          <tr>
+            <td>Brand Safety Controls</td>
+            <td><span class="check">✦ GARM + Scope3 AI + IAS</span></td>
+            <td><span class="check">✦ DoubleVerify + IAS</span><span class="win-badge">🏆 WINNER</span></td>
+            <td><span class="check">✦ Google-native tools</span></td>
+            <td><span class="partial">◎ Basic controls</span></td>
+          </tr>
+          <tr>
+            <td>AI / Automation</td>
+            <td><span class="check">✦ Performance+ (full campaign AI)</span></td>
+            <td><span class="check">✦ Koa AI</span></td>
+            <td><span class="check">✦ Google AI (Bard-powered)</span><span class="win-badge">🏆 WINNER</span></td>
+            <td><span class="partial">◎ ML bidding</span></td>
+          </tr>
+          <tr>
+            <td>Best For</td>
+            <td style="color:#FF9900; font-weight:600;">Retail/CPG + purchase-intent targeting + full-funnel</td>
+            <td style="color:#1B6CA8; font-weight:600;">Open internet, CTV, brand independence</td>
+            <td style="color:#4285F4; font-weight:600;">YouTube, Google ecosystem, video-heavy brands</td>
+            <td style="color:#2D9CDB; font-weight:600;">Mid-market, agencies, native + CTV access</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- TRENDS 2025 -->
+<section class="section section-alt" id="trends">
+  <div class="container">
+    <div class="section-label" style="color:var(--amazon-orange);">Chapter 08</div>
+    <h2 class="section-title light">Hottest Trends<br>in 2025</h2>
+    <p class="section-desc light">Eight forces reshaping how brands leverage Amazon DSP this year — with data behind each shift.</p>
+
+    <div class="stat-grid">
+      <div class="stat-block">
+        <div class="sb-num">8X</div>
+        <div class="sb-label">Prime Video Ad Spend Growth</div>
+        <div class="sb-context">Q4 2024 vs Q1 2024 — CTV is the fastest-growing DSP format</div>
+      </div>
+      <div class="stat-block">
+        <div class="sb-num">36%</div>
+        <div class="sb-label">Prime Video via DSP</div>
+        <div class="sb-context">Share of Prime Video spend via DSP jumped from 26% in Q3 to 36% in Q4 2024</div>
+      </div>
+      <div class="stat-block">
+        <div class="sb-num">400%</div>
+        <div class="sb-label">Inventory Expansion</div>
+        <div class="sb-context">Available programmatic inventory grew 400% with Netflix, SiriusXM & Kargo integrations</div>
+      </div>
+      <div class="stat-block">
+        <div class="sb-num">2.5X</div>
+        <div class="sb-label">Targeting Accuracy Gain</div>
+        <div class="sb-context">Privacy-safe first-party data models improved targeting precision by 2.5x vs. cookie-based methods</div>
+      </div>
+    </div>
+
+    <div style="margin-top:40px;" class="grid-3">
+      <div class="card">
+        <div class="card-icon" style="background:rgba(255,153,0,0.1);">🤖</div>
+        <h3>AI-First Campaign Management</h3>
+        <p>Performance+ now handles end-to-end campaign optimization — bidding, budget pacing, audience expansion, and creative selection. The November 2025 Campaign Manager unification puts AI at the center of all Amazon ad buying.</p>
+        <div style="margin-top:16px; padding:12px; background:rgba(255,153,0,0.05); border-radius:8px; font-size:12px; color:var(--amazon-orange); font-weight:600;">→ Trend: Reduced human optimization time by 60–70%</div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon" style="background:rgba(0,201,167,0.1);">🔒</div>
+        <h3>Privacy-First Targeting</h3>
+        <p>As third-party cookies deprecate globally, Amazon's first-party shopping data becomes the most valuable non-cookie signal in digital advertising. Brands are shifting budget from cookie-reliant platforms to Amazon DSP for cookieless precision.</p>
+        <div style="margin-top:16px; padding:12px; background:rgba(0,201,167,0.05); border-radius:8px; font-size:12px; color:var(--accent-teal); font-weight:600;">→ Trend: 1P data strategies now table stakes</div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon" style="background:rgba(108,99,255,0.1);">📺</div>
+        <h3>CTV + Streaming Dominance</h3>
+        <p>Connected TV is now the #1 growth driver in Amazon DSP. Netflix integration in Q4 2025 across 11 markets, combined with Prime Video's ad tier, creates the largest premium streaming advertising network outside of YouTube.</p>
+        <div style="margin-top:16px; padding:12px; background:rgba(108,99,255,0.05); border-radius:8px; font-size:12px; color:var(--accent-purple); font-weight:600;">→ Trend: CTV now 40%+ of DSP budgets for major brands</div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon" style="background:rgba(255,71,87,0.1);">🧪</div>
+        <h3>Amazon Marketing Cloud (AMC)</h3>
+        <p>AMC's SQL-based clean room is transforming how sophisticated advertisers measure cross-channel effectiveness. Brands can now query anonymous, aggregated ad signals alongside their own first-party data to answer questions no other platform can.</p>
+        <div style="margin-top:16px; padding:12px; background:rgba(255,71,87,0.05); border-radius:8px; font-size:12px; color:var(--accent-red); font-weight:600;">→ Trend: AMC usage up 300% among enterprise brands</div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon" style="background:rgba(255,215,0,0.1);">🌍</div>
+        <h3>Global Expansion Accelerating</h3>
+        <p>Amazon DSP now operates in 30+ global markets with the Commitments Hub providing centralized publisher spend management across North America, Europe (16 markets), Middle East (8 markets), and Asia-Pacific (6 markets).</p>
+        <div style="margin-top:16px; padding:12px; background:rgba(255,215,0,0.05); border-radius:8px; font-size:12px; color:var(--accent-gold); font-weight:600;">→ Trend: Cross-border campaigns now manageable at scale</div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon" style="background:rgba(0,153,255,0.1);">🔌</div>
+        <h3>API-Driven Automation</h3>
+        <p>New Campaign Management APIs let advertisers and agencies build custom tech stacks on top of Amazon DSP — programmatically managing campaigns, creative, budgets, and audiences without touching the UI. This is enabling a new generation of ad-tech tooling.</p>
+        <div style="margin-top:16px; padding:12px; background:rgba(0,153,255,0.05); border-radius:8px; font-size:12px; color:#0099FF; font-weight:600;">→ Trend: Agency tech stacks now built on DSP APIs</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUTURE -->
+<section class="section" id="future">
+  <div class="container">
+    <div class="section-label">Chapter 09</div>
+    <h2 class="section-title dark">The Future of<br>Amazon DSP</h2>
+    <p class="section-desc">Where the platform is headed over the next 3–5 years — based on trajectory analysis, patent filings, executive commentary, and industry signals.</p>
+
+    <div class="roadmap">
+      <div class="roadmap-card near">
+        <div class="rc-period">2026 — NEAR TERM</div>
+        <div class="rc-title">Agentic AI & Autonomous Campaigns</div>
+        <ul class="rc-list">
+          <li>Fully autonomous campaign creation from business goals — AI drafts creatives, selects audiences, sets bids, and optimizes without human input</li>
+          <li>Conversational campaign management: "Increase awareness of Product X among 25–40 year old fitness enthusiasts with a $50K budget" — executed in one prompt</li>
+          <li>Generative AI creative production natively within Campaign Manager — dynamic video, display, and audio generation at scale</li>
+          <li>Real-time competitive intelligence built into bid strategies</li>
+        </ul>
+      </div>
+
+      <div class="roadmap-card mid">
+        <div class="rc-period">2027–2028 — MID TERM</div>
+        <div class="rc-title">Quantum Bidding & Omnichannel Convergence</div>
+        <ul class="rc-list">
+          <li>Quantum computing integration for real-time bidding — processing millions of auction signals simultaneously for hyper-personalized bid pricing</li>
+          <li>Full omnichannel convergence: physical retail (Whole Foods, Amazon Go), digital, CTV, audio, and DOOH (Digital Out-of-Home) orchestrated from a single DSP</li>
+          <li>Amazon ID graph becomes the universal identity spine — replacing third-party identifiers entirely across the ad ecosystem</li>
+          <li>In-stream shoppable ads on Prime Video with one-click purchase</li>
+        </ul>
+      </div>
+
+      <div class="roadmap-card far">
+        <div class="rc-period">2029+ — LONG TERM</div>
+        <div class="rc-title">Predictive Commerce Advertising</div>
+        <ul class="rc-list">
+          <li>Predictive advertising: serving ads before users consciously know they need a product, based on behavioral and contextual signals across the Amazon flywheel</li>
+          <li>Alexa + ambient computing integration — audio and visual ads served through voice assistants and AR devices as new ad surfaces emerge</li>
+          <li>Full-loop retail media: from impression to purchase to repeat — all measured in a closed-loop attribution system with no data gaps</li>
+          <li>Amazon DSP as global primary DSP — surpassing Google's DV360 in market share globally</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- FINAL FLOWCHART: Future State -->
+    <div class="flowchart" style="margin-top:48px;">
+      <div class="flow-title">🔮 THE CONVERGENCE ROADMAP</div>
+      <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:0;">
+        <div class="flow-node highlight" style="border-radius:16px 0 0 16px;">
+          <span class="fn-icon">🛒</span>
+          <div class="fn-title">Retail Signals</div>
+          <div class="fn-sub">Purchase, browse, cart, search</div>
+        </div>
+        <div class="flow-node">
+          <span class="fn-icon">📺</span>
+          <div class="fn-title">Streaming Signals</div>
+          <div class="fn-sub">Prime Video, Twitch, Netflix</div>
+        </div>
+        <div class="flow-node highlight">
+          <span class="fn-icon">🧠</span>
+          <div class="fn-title">Agentic AI Core</div>
+          <div class="fn-sub">Unifies all signals → autonomous action</div>
+        </div>
+        <div class="flow-node">
+          <span class="fn-icon">🌐</span>
+          <div class="fn-title">All Channels</div>
+          <div class="fn-sub">CTV, Audio, Display, DOOH, AR</div>
+        </div>
+        <div class="flow-node" style="border-radius:0 16px 16px 0; background:rgba(0,201,167,0.1); border-color:rgba(0,201,167,0.3);">
+          <span class="fn-icon">🔄</span>
+          <div class="fn-title">Closed-Loop ROI</div>
+          <div class="fn-sub">Impression → Sale → Loyalty → Profit</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY TAKEAWAYS -->
+<section style="background: var(--gradient-hero); padding: 100px 0; position:relative; overflow:hidden;">
+  <div style="position:absolute; inset:0; background:radial-gradient(ellipse at 50% 50%, rgba(255,153,0,0.1), transparent 70%);"></div>
+  <div class="container" style="position:relative;">
+    <div style="text-align:center; margin-bottom:60px;">
+      <div class="section-label" style="justify-content:center; color:var(--amazon-orange);">Final Chapter</div>
+      <h2 class="section-title light" style="text-align:center;">10 Things Every<br>Marketer Must Know</h2>
+    </div>
+
+    <div class="grid-2" style="gap:20px;">
+      <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:24px; display:flex; gap:16px; align-items:flex-start;">
+        <div style="width:36px; height:36px; background:var(--amazon-orange); border-radius:8px; display:flex; align-items:center; justify-content:center; font-family:'Bebas Neue',sans-serif; font-size:18px; color:#fff; flex-shrink:0;">01</div>
+        <div style="font-size:14px; line-height:1.6; color:rgba(255,255,255,0.7);">Amazon DSP's #1 superpower is <strong style="color:#fff;">first-party purchase intent data</strong> — 300M+ shoppers no other DSP can replicate.</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:24px; display:flex; gap:16px; align-items:flex-start;">
+        <div style="width:36px; height:36px; background:var(--amazon-orange); border-radius:8px; display:flex; align-items:center; justify-content:center; font-family:'Bebas Neue',sans-serif; font-size:18px; color:#fff; flex-shrink:0;">02</div>
+        <div style="font-size:14px; line-height:1.6; color:rgba(255,255,255,0.7);">You <strong style="color:#fff;">don't need to sell on Amazon</strong> to use Amazon DSP. Any brand can access its audience data for offsite advertising.</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:24px; display:flex; gap:16px; align-items:flex-start;">
+        <div style="width:36px; height:36px; background:var(--accent-teal); border-radius:8px; display:flex; align-items:center; justify-content:center; font-family:'Bebas Neue',sans-serif; font-size:18px; color:#fff; flex-shrink:0;">03</div>
+        <div style="font-size:14px; line-height:1.6; color:rgba(255,255,255,0.7);">The <strong style="color:#fff;">November 2025 Campaign Manager</strong> unification makes Amazon the first platform with truly unified full-funnel programmatic management.</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:24px; display:flex; gap:16px; align-items:flex-start;">
+        <div style="width:36px; height:36px; background:var(--accent-teal); border-radius:8px; display:flex; align-items:center; justify-content:center; font-family:'Bebas Neue',sans-serif; font-size:18px; color:#fff; flex-shrink:0;">04</div>
+        <div style="font-size:14px; line-height:1.6; color:rgba(255,255,255,0.7);">Amazon's <strong style="color:#fff;">tech fees are dramatically lower</strong> (1% programmatic guaranteed) vs Trade Desk's 7–15%, making it the most cost-efficient DSP at scale.</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:24px; display:flex; gap:16px; align-items:flex-start;">
+        <div style="width:36px; height:36px; background:var(--accent-purple); border-radius:8px; display:flex; align-items:center; justify-content:center; font-family:'Bebas Neue',sans-serif; font-size:18px; color:#fff; flex-shrink:0;">05</div>
+        <div style="font-size:14px; line-height:1.6; color:rgba(255,255,255,0.7);"><strong style="color:#fff;">CTV is the fastest-growing format</strong> — Prime Video DSP spending surged 8x in 2024, with Netflix and SiriusXM adding massive new inventory in 2025.</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:24px; display:flex; gap:16px; align-items:flex-start;">
+        <div style="width:36px; height:36px; background:var(--accent-purple); border-radius:8px; display:flex; align-items:center; justify-content:center; font-family:'Bebas Neue',sans-serif; font-size:18px; color:#fff; flex-shrink:0;">06</div>
+        <div style="font-size:14px; line-height:1.6; color:rgba(255,255,255,0.7);">Amazon Marketing Cloud (AMC) is the most powerful <strong style="color:#fff;">clean room solution in retail media</strong> — enabling cross-channel attribution no other platform matches.</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:24px; display:flex; gap:16px; align-items:flex-start;">
+        <div style="width:36px; height:36px; background:var(--accent-red); border-radius:8px; display:flex; align-items:center; justify-content:center; font-family:'Bebas Neue',sans-serif; font-size:18px; color:#fff; flex-shrink:0;">07</div>
+        <div style="font-size:14px; line-height:1.6; color:rgba(255,255,255,0.7);"><strong style="color:#fff;">Performance+ AI</strong> handles audience optimization, bidding, and creative selection automatically — reducing manual management by 60–70%.</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:24px; display:flex; gap:16px; align-items:flex-start;">
+        <div style="width:36px; height:36px; background:var(--accent-red); border-radius:8px; display:flex; align-items:center; justify-content:center; font-family:'Bebas Neue',sans-serif; font-size:18px; color:#fff; flex-shrink:0;">08</div>
+        <div style="font-size:14px; line-height:1.6; color:rgba(255,255,255,0.7);">The cookie apocalypse is <strong style="color:#fff;">Amazon's greatest opportunity</strong> — its first-party ID graph is among the most privacy-resilient targeting systems in digital advertising.</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:24px; display:flex; gap:16px; align-items:flex-start;">
+        <div style="width:36px; height:36px; background:var(--accent-gold); border-radius:8px; display:flex; align-items:center; justify-content:center; font-family:'Bebas Neue',sans-serif; font-size:18px; color:#000; flex-shrink:0;">09</div>
+        <div style="font-size:14px; line-height:1.6; color:rgba(255,255,255,0.7);">Amazon DSP accounts for <strong style="color:#fff;">32% of all Amazon ad spend</strong> in Q4 2024 — from near zero just 5 years ago. It's becoming the default Amazon buying method.</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:24px; display:flex; gap:16px; align-items:flex-start;">
+        <div style="width:36px; height:36px; background:var(--accent-gold); border-radius:8px; display:flex; align-items:center; justify-content:center; font-family:'Bebas Neue',sans-serif; font-size:18px; color:#000; flex-shrink:0;">10</div>
+        <div style="font-size:14px; line-height:1.6; color:rgba(255,255,255,0.7);">The future is <strong style="color:#fff;">agentic, autonomous, and omnichannel</strong>. Brands that master Amazon DSP's ecosystem today will have an insurmountable data and algorithm advantage by 2027.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-logo">AMAZON DSP · DECODED</div>
+    <p class="footer-desc">A comprehensive intelligence report on Amazon's Demand-Side Platform — covering evolution, capabilities, ecosystem, competitive landscape, and the future of programmatic advertising. Research compiled from Amazon Ads, Digiday, DataBeat, AdExchanger, and industry sources through May 2026.</p>
+    <div class="footer-line">
+      © 2026 Intelligence Report · Written & Researched with Live Data · Built for Marketing Professionals &amp; Brand Strategists
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Animate bars on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.animationPlayState = 'running';
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.bar-fill').forEach(bar => {
+    bar.style.animationPlayState = 'paused';
+    observer.observe(bar);
+  });
+
+  // Smooth scroll for nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.toc-inner a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === '#' + current 
+        ? 'var(--amazon-orange)' 
+        : 'rgba(255,255,255,0.6)';
+      link.style.borderBottomColor = link.getAttribute('href') === '#' + current 
+        ? 'var(--amazon-orange)' 
+        : 'transparent';
+    });
+  });
+</script>
+
+</body>
+</html>
